@@ -1,0 +1,35 @@
+---
+import type { MarkdownInstance } from "astro";
+import CeefaxLayout from "../../layouts/CeefaxLayout.astro";
+import MarkdownDocument from "../../components/ceefax/MarkdownDocument.astro";
+import { MONO_PAGES, type MonoPage } from "../../data/mono";
+
+export function getStaticPaths() {
+  const markdown = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
+    "../../mono/*.md",
+    { eager: true },
+  );
+  return MONO_PAGES.map((page) => {
+    const mod = markdown[`../../mono/${page.slug}.md`];
+    if (!mod) {
+      throw new Error(`Missing mono markdown: ${page.slug}.md`);
+    }
+    return {
+      params: { page: page.slug },
+      props: { page, Content: mod.Content },
+    };
+  });
+}
+
+interface Props {
+  page: MonoPage;
+  Content: MarkdownInstance<Record<string, unknown>>["Content"];
+}
+
+const { page, Content } = Astro.props;
+const sections = [{ file: page.slug, label: page.label, Content }];
+---
+
+<CeefaxLayout title={page.title} pageNumber={page.pageNumber} noindex>
+  <MarkdownDocument sections={sections} />
+</CeefaxLayout>

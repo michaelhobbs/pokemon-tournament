@@ -1,0 +1,56 @@
+---
+import CeefaxLayout from "../../layouts/CeefaxLayout.astro";
+import CeefaxBlock from "../../components/ceefax/CeefaxBlock.astro";
+import CeefaxHeading from "../../components/ceefax/CeefaxHeading.astro";
+import { MONO_PAGES } from "../../data/mono";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<CeefaxLayout title="GRASS MONO" pageNumber="M00" noindex>
+  <CeefaxHeading text="GRASS MONO INDEX" color="cyan" />
+  <CeefaxBlock title="PAGES" number="M00" color="yellow">
+    <ul class="mono-index-list">
+      {
+        MONO_PAGES.map((page) => (
+          <li>
+            <a href={`${base}mono/${page.slug}`}>
+              <span class="mono-number">{page.pageNumber}</span> {page.label}
+            </a>
+            <span class="mono-summary"> — {page.summary}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </CeefaxBlock>
+</CeefaxLayout>
+
+<style>
+  .mono-index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .mono-index-list a {
+    color: var(--ceefax-cyan);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .mono-index-list a:hover,
+  .mono-index-list a:focus-visible {
+    color: var(--ceefax-white);
+    text-decoration: underline;
+  }
+
+  .mono-number {
+    color: var(--ceefax-yellow);
+  }
+
+  .mono-summary {
+    color: var(--ceefax-white);
+  }
+</style>
